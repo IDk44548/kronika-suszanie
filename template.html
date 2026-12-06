@@ -443,7 +443,8 @@ button.chip{font:inherit;font-size:14px;cursor:pointer}
     const nSec = years.reduce((a, y) => a + y.sections.length, 0);
     const nImg = years.reduce((a, y) => a + y.sections.reduce((b, s) => b + s.blocks.filter(x => x[0] === "gallery").reduce((c, g) => c + g[1].length, 0), 0), 0);
     $("#stats").innerHTML = `<span class="stat"><b>${years.length}</b> ${years.length === 1 ? "rok" : "lata"}</span><span class="stat"><b>${nSec}</b> wpisów</span><span class="stat"><b>${nImg}</b> zdjęć</span>`;
-    $("#years").innerHTML = years.map(y => `<button class="year-btn" role="tab" data-y="${y.year}"${current && current.year === y.year ? ` aria-current="true"` : ""}>${y.year || "Kronika"}</button>`).join("");
+    $("#years").innerHTML = years.map(y => `<button class="year-btn" role="tab" data-y="${y.year}"${current && current.year === y.year ? ` aria-current="true"` : ""}>${y.year || "Kronika"}</button>`).join("")
+      + `<button class="year-btn" role="tab" data-y="frekwencja"${!current && location.hash === "#frekwencja" ? ` aria-current="true"` : ""}>Frekwencja</button>`;
   }
   $("#years").addEventListener("click", e => { const b = e.target.closest(".year-btn"); if (b) go(b.dataset.y, true); });
 
@@ -545,7 +546,30 @@ button.chip{font:inherit;font-size:14px;cursor:pointer}
     $("#main").innerHTML = h;
   }
 
+  // frekwencja: osobna strona (idk44548.github.io/frekwencja), tu wczytana jako moduł
+  const FQ_JS = "https://idk44548.github.io/frekwencja/frekwencja.js";
+  function showFreq(scrollTop) {
+    current = null;
+    document.querySelectorAll(".year-btn").forEach(b => {
+      const on = b.dataset.y === "frekwencja"; b.setAttribute("aria-current", on);
+      if (on) b.scrollIntoView({inline: "center", block: "nearest"});
+    });
+    history.replaceState(null, "", "#frekwencja");
+    const main = $("#main");
+    const mount = () => { if (location.hash === "#frekwencja") window.Frekwencja.mount(main); };
+    if (window.Frekwencja) mount();
+    else {
+      main.innerHTML = `<p class="updated">Ładowanie frekwencji…</p>`;
+      const s = document.createElement("script");
+      s.src = FQ_JS; s.onload = mount;
+      s.onerror = () => { if (location.hash === "#frekwencja") main.innerHTML = `<p class="updated">Nie udało się wczytać frekwencji.</p>`; };
+      document.head.appendChild(s);
+    }
+    if (scrollTop) window.scrollTo({top: main.offsetTop - 60, behavior: "smooth"});
+  }
+
   function go(year, scrollTop, sectionId) {
+    if (year === "frekwencja") return showFreq(scrollTop);
     const y = years.find(x => x.year === year) || years[years.length - 1];
     if (current !== y) { current = y; renderYear(y); }
     document.querySelectorAll(".year-btn").forEach(b => {
@@ -1150,6 +1174,7 @@ button.chip{font:inherit;font-size:14px;cursor:pointer}
   // start: rok z adresu albo najnowszy
   function fromHash() {
     const hash = decodeURIComponent(location.hash.slice(1));
+    if (hash === "frekwencja") return go("frekwencja", false);
     const hy = hash.split("-")[0];
     go(years.some(y => y.year === hy) ? hy : years[years.length - 1].year, false, hash.includes("-") ? hash : null);
   }
