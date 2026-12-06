@@ -326,7 +326,7 @@ button.chip{font:inherit;font-size:14px;cursor:pointer}
 <script>
 (() => {
   const $ = s => document.querySelector(s);
-  // BASE = kronika jak w Google Docs; years = po zmianach kronikarza (photos.json: zdjęcia, skład, nowe wpisy)
+  // BASE = kronika z zrodlo/; years = po zmianach kronikarza (photos.json: zdjęcia, skład, nowe wpisy)
   const BASE = DATA.years;
   BASE.forEach(y => y.sections.forEach((s, i) => {
     s.id = `${y.year}-${i + 1}`; s.key = `${y.year}|${s.title}`;
@@ -395,7 +395,7 @@ button.chip{font:inherit;font-size:14px;cursor:pointer}
       y.members = y.members.filter(n => !(m.remove || []).includes(n)).map(n => (m.rename || {})[n] || n);
       for (const a of m.add || []) if (!y.members.includes(a)) y.members.push(a);
     }
-    // poprawki wpisów z Google Docs: tytuł, data, tekst, ukrycie
+    // poprawki wpisów z oryginału: tytuł, data, tekst, ukrycie
     for (const y of ys) for (const s of y.sections) {
       const ov = edits.sections[s.key]; if (!ov) continue;
       if (ov.title != null) s.title = ov.title;
@@ -867,7 +867,7 @@ button.chip{font:inherit;font-size:14px;cursor:pointer}
     commit(d => { if (target === home) delete d.moves[id]; else d.moves[id] = target; }, msg);
   }
 
-  // skład zespołu: popraw / usuń / dodaj osobę (zmiany per rok, oryginał zostaje w Google Docs)
+  // skład zespołu: popraw / usuń / dodaj osobę (zmiany per rok, oryginał zostaje w zrodlo/)
   function openMember(year, name, group) {
     const isNew = !name, pp = name ? person(name) : {};
     let g = name ? groupOf(name) : group || "tancerz";
@@ -935,7 +935,7 @@ button.chip{font:inherit;font-size:14px;cursor:pointer}
   function memberOp(d, year, op, name, to) {
     const m = d.members[year] = d.members[year] || {};
     m.add = m.add || []; m.remove = m.remove || []; m.rename = m.rename || {};
-    const orig = Object.keys(m.rename).find(k => m.rename[k] === name) || name;  // nazwa z Google Docs
+    const orig = Object.keys(m.rename).find(k => m.rename[k] === name) || name;  // nazwa z oryginału
     if (op === "add") { if (m.remove.includes(name)) m.remove = m.remove.filter(n => n !== name); else if (!m.add.includes(name)) m.add.push(name); }
     if (op === "remove") { if (m.add.includes(name)) m.add = m.add.filter(n => n !== name); else { m.remove.push(orig); delete m.rename[orig]; } }
     if (op === "rename") { if (m.add.includes(name)) m.add = m.add.map(n => n === name ? to : n); else if (to === orig) delete m.rename[orig]; else m.rename[orig] = to; }
@@ -1020,7 +1020,7 @@ button.chip{font:inherit;font-size:14px;cursor:pointer}
     const key = draft.doc, ov = edits.sections[key] || {};
     const thumbs = draft.photos.map(id => findImg(id)).filter(Boolean);
     openSheet(`<h4 class="edit-h">Edytuj wpis</h4>
-      <p class="edit-where"><small>Ten wpis pochodzi z dawnej kroniki (Google Docs). Poprawki zapisują się na stronie, a oryginał zostaje w zapasie – „Przywróć wersję oryginalną” go przywraca.</small></p>
+      <p class="edit-where"><small>Ten wpis pochodzi z oryginalnej kroniki. Poprawki zapisują się na stronie, a oryginał zostaje w zapasie – „Przywróć wersję oryginalną” go przywraca.</small></p>
       <div class="form">
         <label>Data <small>(np. 12.11)</small><input id="pDate" class="search" value="${esc(draft.date)}"></label>
         <label>Tytuł<input id="pTitle" class="search" value="${esc(draft.title)}"></label>
@@ -1050,7 +1050,7 @@ button.chip{font:inherit;font-size:14px;cursor:pointer}
         return commit(d => { delete d.sections[key]; }, `Przywrócono oryginał: ${title}`);
       }
       if (!draft.title) return toast("Wpisz tytuł");
-      // zapisujemy tylko to, co różni się od dokumentu – reszta dalej idzie z Google Docs
+      // zapisujemy tylko to, co różni się od dokumentu – reszta dalej idzie z oryginału
       const orig = baseSection(key), ch = {};
       if (draft.title !== orig.title) ch.title = draft.title;
       if (draft.date !== orig.date) ch.date = draft.date;

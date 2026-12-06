@@ -1,6 +1,6 @@
 """Buduje mobilną stronę kroniki ZPiT Suszanie.
 
-Treść kroniki leży w repozytorium w zrodlo/ (dawny Google Doc, przeniesiony 6.12.2026):
+Treść kroniki leży w repozytorium w zrodlo/:
 zrodlo/kronika.html + karty (karta-*.html) + gotowe zdjęcia zrodlo/img/ opisane w zrodlo/obrazy.json.
 Wszystkie dalsze zmiany robi się w trybie kronikarza na stronie (zapisują się do photos.json).
 Skrypt dzieli kronikę na lata i rozdziały i zapisuje gotową stronę do katalogu site/.
@@ -15,7 +15,6 @@ import re
 import shutil
 import sys
 import unicodedata
-import urllib.request
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -23,7 +22,6 @@ from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString, Tag
 from PIL import Image, ImageOps
 
-DOC_ID = "USUNIETO"  # dawny Google Doc, już nieużywany
 REPO = "IDk44548/kronika-suszanie"
 ROOT = Path(__file__).parent
 OUT = ROOT / "site"
@@ -40,22 +38,6 @@ def read_zip(data):
     name = next(n for n in z.namelist() if n.endswith(".html"))
     images = {n.split("/", 1)[1]: z.read(n) for n in z.namelist() if n.startswith("images/") and not n.endswith("/")}
     return z.read(name).decode("utf-8"), images
-
-
-def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return r.read()
-
-
-def download():
-    """Pierwsza karta dokumentu (kronika) + pozostałe karty, np. „FOTO” → [(nazwa, html, zdjęcia)]."""
-    raw, images = read_zip(fetch(f"https://docs.google.com/document/d/{DOC_ID}/export?format=zip"))
-    page = fetch(f"https://docs.google.com/document/d/{DOC_ID}/edit").decode("utf-8", "replace")
-    tabs = []
-    for tab_id, name in dict.fromkeys(re.findall(r'"ty":"ac","d":\["(t\.[a-z0-9]+)",\[1,"([^"]*)"\]', page)):
-        tabs.append((name, *read_zip(fetch(f"https://docs.google.com/document/d/{DOC_ID}/export?format=zip&tab={tab_id}"))))
-    return raw, images, tabs
 
 
 def load_source():
@@ -322,11 +304,9 @@ def save_faces():
 
 
 def main():
-    if len(sys.argv) > 1 and sys.argv[1] != "--google":  # lokalnie: python build.py doc.zip [foto.zip]
+    if len(sys.argv) > 1:  # lokalnie: python build.py doc.zip [foto.zip]
         raw, images = read_zip(sys.argv[1])
         tabs = [("FOTO", *read_zip(sys.argv[2]))] if len(sys.argv) > 2 else []
-    elif "--google" in sys.argv:  # stara droga, gdyby kiedyś trzeba było
-        raw, images, tabs = download()
     else:
         raw, images, tabs = load_source()
 

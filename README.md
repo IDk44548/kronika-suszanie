@@ -1,13 +1,12 @@
 # Kronika ZPiT Suszanie – wersja na telefon
 
-Od 6.12.2026 kronika nie korzysta już z Google Docs. Cała treść leży w repozytorium
-(`zrodlo/` – zapis dawnego dokumentu, `photos.json` – wszystkie późniejsze zmiany),
+Cała treść kroniki leży w repozytorium
+(`zrodlo/` – oryginalna kronika, `photos.json` – wszystkie późniejsze zmiany),
 a nowe wpisy, poprawki, zdjęcia i skład dodaje się w trybie kronikarza na stronie.
 Po każdej zmianie strona przebudowuje się sama (GitHub Actions → GitHub Pages).
 
-- Nowy rozdział = nagłówek (styl „Nagłówek 1”) albo pogrubiona pierwsza linijka akapitu, np. **12.11 – Bal w Suchej**
-- Nowy rok = linijka „Kronika Zespołu Pieśni i Tańca Suszanie 2027”
-- Natychmiastowa aktualizacja: zakładka *Actions* → *Aktualizuj kronikę* → *Run workflow*
+- Nowy rok = pierwszy wpis z tym rokiem (+ Nowy wpis → Rok 2027); skład nowego roku dodaje się przez *+ Dodaj osobę*.
+- Ręczna przebudowa: zakładka *Actions* → *Aktualizuj kronikę* → *Run workflow*
 
 Lokalnie: `pip install beautifulsoup4 pillow && python build.py` → strona w `site/`.
 
