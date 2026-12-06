@@ -1,7 +1,9 @@
-"""Buduje mobilną stronę kroniki ZPiT Suszanie z Google Doca.
+"""Buduje mobilną stronę kroniki ZPiT Suszanie.
 
-Pobiera dokument jako ZIP (HTML + zdjęcia), dzieli go na lata i rozdziały,
-zmniejsza zdjęcia i zapisuje gotową stronę do katalogu site/.
+Treść kroniki leży w repozytorium w zrodlo/ (dawny Google Doc, przeniesiony 6.12.2026):
+zrodlo/kronika.html + karty (karta-*.html) + gotowe zdjęcia zrodlo/img/ opisane w zrodlo/obrazy.json.
+Wszystkie dalsze zmiany robi się w trybie kronikarza na stronie (zapisują się do photos.json).
+Skrypt dzieli kronikę na lata i rozdziały i zapisuje gotową stronę do katalogu site/.
 Uruchamiane automatycznie przez GitHub Actions (.github/workflows/build.yml).
 """
 import hashlib
@@ -21,10 +23,11 @@ from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString, Tag
 from PIL import Image, ImageOps
 
-DOC_ID = "USUNIETO"
+DOC_ID = "USUNIETO"  # dawny Google Doc, już nieużywany
 REPO = "IDk44548/kronika-suszanie"
 ROOT = Path(__file__).parent
 OUT = ROOT / "site"
+SRC = ROOT / "zrodlo"
 MAX_IMG = 1400
 
 YEAR_RE = re.compile(r"Kronika Zespołu.*?(\d{4})")
@@ -53,6 +56,14 @@ def download():
     for tab_id, name in dict.fromkeys(re.findall(r'"ty":"ac","d":\["(t\.[a-z0-9]+)",\[1,"([^"]*)"\]', page)):
         tabs.append((name, *read_zip(fetch(f"https://docs.google.com/document/d/{DOC_ID}/export?format=zip&tab={tab_id}"))))
     return raw, images, tabs
+
+
+def load_source():
+    """Kronika z repozytorium: (html, {nazwa: gotowe zdjęcie}, [(karta, html, {nazwa: zdjęcie})])."""
+    meta = json.loads((SRC / "obrazy.json").read_text(encoding="utf-8"))
+    raw = (SRC / "kronika.html").read_text(encoding="utf-8")
+    tabs = [(t, (SRC / f"karta-{t}.html").read_text(encoding="utf-8"), m) for t, m in meta["karty"].items()]
+    return raw, meta["kronika"], tabs
 
 
 def tab_images(raw, images):
@@ -261,6 +272,10 @@ def save_images(names, images, dest):
     dest.mkdir(parents=True, exist_ok=True)
     meta = {}
     for name in dict.fromkeys(names):
+        if isinstance(images[name], dict):  # gotowe zdjęcie z zrodlo/img/
+            meta[name] = images[name]
+            shutil.copy(SRC / images[name]["src"], dest / Path(images[name]["src"]).name)
+            continue
         im = Image.open(io.BytesIO(images[name]))
         im = ImageOps.exif_transpose(im)
         if im.mode not in ("RGB", "L"):
@@ -307,11 +322,13 @@ def save_faces():
 
 
 def main():
-    if len(sys.argv) > 1:  # lokalnie: python build.py doc.zip [foto.zip]
+    if len(sys.argv) > 1 and sys.argv[1] != "--google":  # lokalnie: python build.py doc.zip [foto.zip]
         raw, images = read_zip(sys.argv[1])
         tabs = [("FOTO", *read_zip(sys.argv[2]))] if len(sys.argv) > 2 else []
-    else:
+    elif "--google" in sys.argv:  # stara droga, gdyby kiedyś trzeba było
         raw, images, tabs = download()
+    else:
+        raw, images, tabs = load_source()
 
     years = Parser(raw, images).parse()
     years = [y for y in years if y["sections"] or y["members"]]

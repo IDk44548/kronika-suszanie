@@ -1,0 +1,506 @@
+{
+ "kronika": {
+  "image5.png": {
+   "id": "d7e56f1bce13",
+   "src": "img/image5-d7e56f1b.jpg",
+   "w": 208,
+   "h": 243
+  },
+  "image19.png": {
+   "id": "5105b189ca57",
+   "src": "img/image19-5105b189.jpg",
+   "w": 1051,
+   "h": 1400
+  },
+  "image24.png": {
+   "id": "34df4b52f60a",
+   "src": "img/image24-34df4b52.jpg",
+   "w": 1050,
+   "h": 1400
+  },
+  "image57.png": {
+   "id": "54190f7a7289",
+   "src": "img/image57-54190f7a.jpg",
+   "w": 1400,
+   "h": 1051
+  },
+  "image37.png": {
+   "id": "df796d4099c3",
+   "src": "img/image37-df796d40.jpg",
+   "w": 960,
+   "h": 720
+  },
+  "image28.png": {
+   "id": "277db83c65c6",
+   "src": "img/image28-277db83c.jpg",
+   "w": 1050,
+   "h": 1400
+  },
+  "image33.png": {
+   "id": "bbef7a07d1aa",
+   "src": "img/image33-bbef7a07.jpg",
+   "w": 1400,
+   "h": 1051
+  },
+  "image59.jpg": {
+   "id": "eafdb244b3f5",
+   "src": "img/image59-eafdb244.jpg",
+   "w": 1400,
+   "h": 1400
+  },
+  "image43.jpg": {
+   "id": "c0aabe1c7ea8",
+   "src": "img/image43-c0aabe1c.jpg",
+   "w": 1400,
+   "h": 1400
+  },
+  "image64.png": {
+   "id": "c3f4fa0319a4",
+   "src": "img/image64-c3f4fa03.jpg",
+   "w": 1050,
+   "h": 1400
+  },
+  "image65.jpg": {
+   "id": "51a08151ff95",
+   "src": "img/image65-51a08151.jpg",
+   "w": 1050,
+   "h": 1400
+  },
+  "image13.jpg": {
+   "id": "8d670800d8ed",
+   "src": "img/image13-8d670800.jpg",
+   "w": 630,
+   "h": 1400
+  },
+  "image4.jpg": {
+   "id": "9d07b3a8412e",
+   "src": "img/image4-9d07b3a8.jpg",
+   "w": 630,
+   "h": 1400
+  },
+  "image74.png": {
+   "id": "05fba2e625a7",
+   "src": "img/image74-05fba2e6.jpg",
+   "w": 990,
+   "h": 1400
+  },
+  "image61.jpg": {
+   "id": "ee2edee67b1a",
+   "src": "img/image61-ee2edee6.jpg",
+   "w": 630,
+   "h": 1400
+  },
+  "image51.jpg": {
+   "id": "902d98b049c4",
+   "src": "img/image51-902d98b0.jpg",
+   "w": 1080,
+   "h": 1212
+  },
+  "image23.jpg": {
+   "id": "4f899ce0bef5",
+   "src": "img/image23-4f899ce0.jpg",
+   "w": 1051,
+   "h": 1400
+  },
+  "image47.png": {
+   "id": "36efc708de71",
+   "src": "img/image47-36efc708.jpg",
+   "w": 1400,
+   "h": 934
+  },
+  "image6.png": {
+   "id": "6171462a747a",
+   "src": "img/image6-6171462a.jpg",
+   "w": 934,
+   "h": 1400
+  },
+  "image10.png": {
+   "id": "47c8a0efcfc7",
+   "src": "img/image10-47c8a0ef.jpg",
+   "w": 1400,
+   "h": 934
+  },
+  "image56.png": {
+   "id": "9671af582f60",
+   "src": "img/image56-9671af58.jpg",
+   "w": 1051,
+   "h": 1400
+  },
+  "image9.jpg": {
+   "id": "297b676da686",
+   "src": "img/image9-297b676d.jpg",
+   "w": 570,
+   "h": 394
+  },
+  "image50.jpg": {
+   "id": "5ec7a6bd5672",
+   "src": "img/image50-5ec7a6bd.jpg",
+   "w": 571,
+   "h": 382
+  },
+  "image39.jpg": {
+   "id": "ed87317d2ad6",
+   "src": "img/image39-ed87317d.jpg",
+   "w": 720,
+   "h": 1249
+  },
+  "image78.jpg": {
+   "id": "440786ff7c6b",
+   "src": "img/image78-440786ff.jpg",
+   "w": 1051,
+   "h": 1400
+  },
+  "image63.png": {
+   "id": "4007519e8c8c",
+   "src": "img/image63-4007519e.jpg",
+   "w": 381,
+   "h": 520
+  },
+  "image17.jpg": {
+   "id": "c16aaee34b04",
+   "src": "img/image17-c16aaee3.jpg",
+   "w": 630,
+   "h": 1400
+  },
+  "image2.jpg": {
+   "id": "8b524eda69cc",
+   "src": "img/image2-8b524eda.jpg",
+   "w": 720,
+   "h": 1083
+  },
+  "image48.png": {
+   "id": "91176a7979ed",
+   "src": "img/image48-91176a79.jpg",
+   "w": 898,
+   "h": 943
+  },
+  "image53.jpg": {
+   "id": "9e25c40d9ade",
+   "src": "img/image53-9e25c40d.jpg",
+   "w": 720,
+   "h": 475
+  },
+  "image45.jpg": {
+   "id": "f4d62448682d",
+   "src": "img/image45-f4d62448.jpg",
+   "w": 720,
+   "h": 477
+  },
+  "image58.jpg": {
+   "id": "298f1a0a3ac2",
+   "src": "img/image58-298f1a0a.jpg",
+   "w": 720,
+   "h": 470
+  },
+  "image46.jpg": {
+   "id": "78f4b37c9942",
+   "src": "img/image46-78f4b37c.jpg",
+   "w": 720,
+   "h": 473
+  },
+  "image21.jpg": {
+   "id": "71a3747909bc",
+   "src": "img/image21-71a37479.jpg",
+   "w": 720,
+   "h": 477
+  },
+  "image32.png": {
+   "id": "aa18930f1ffb",
+   "src": "img/image32-aa18930f.jpg",
+   "w": 928,
+   "h": 970
+  },
+  "image14.jpg": {
+   "id": "21ebd8782390",
+   "src": "img/image14-21ebd878.jpg",
+   "w": 720,
+   "h": 476
+  },
+  "image20.jpg": {
+   "id": "ce9c00cd68fc",
+   "src": "img/image20-ce9c00cd.jpg",
+   "w": 720,
+   "h": 473
+  },
+  "image75.jpg": {
+   "id": "d7a687a277a4",
+   "src": "img/image75-d7a687a2.jpg",
+   "w": 720,
+   "h": 470
+  },
+  "image70.png": {
+   "id": "440052bd2b02",
+   "src": "img/image70-440052bd.jpg",
+   "w": 880,
+   "h": 991
+  },
+  "image60.png": {
+   "id": "204b47ba5735",
+   "src": "img/image60-204b47ba.jpg",
+   "w": 901,
+   "h": 946
+  },
+  "image25.png": {
+   "id": "78d55e212d71",
+   "src": "img/image25-78d55e21.jpg",
+   "w": 886,
+   "h": 798
+  },
+  "image67.png": {
+   "id": "73afb576f995",
+   "src": "img/image67-73afb576.jpg",
+   "w": 350,
+   "h": 1400
+  },
+  "image36.png": {
+   "id": "a23e7f3014e2",
+   "src": "img/image36-a23e7f30.jpg",
+   "w": 719,
+   "h": 475
+  },
+  "image76.png": {
+   "id": "c602eb46f640",
+   "src": "img/image76-c602eb46.jpg",
+   "w": 1400,
+   "h": 928
+  },
+  "image1.png": {
+   "id": "c8c30252389c",
+   "src": "img/image1-c8c30252.jpg",
+   "w": 720,
+   "h": 466
+  },
+  "image71.jpg": {
+   "id": "fa68f209dc2f",
+   "src": "img/image71-fa68f209.jpg",
+   "w": 1400,
+   "h": 1051
+  },
+  "image12.jpg": {
+   "id": "edc1e5ee2c26",
+   "src": "img/image12-edc1e5ee.jpg",
+   "w": 1400,
+   "h": 1051
+  },
+  "image16.jpg": {
+   "id": "0bed38963ef8",
+   "src": "img/image16-0bed3896.jpg",
+   "w": 1400,
+   "h": 1051
+  },
+  "image29.jpg": {
+   "id": "16df6b65f0c9",
+   "src": "img/image29-16df6b65.jpg",
+   "w": 1400,
+   "h": 933
+  },
+  "image41.jpg": {
+   "id": "e8ef2c0d5180",
+   "src": "img/image41-e8ef2c0d.jpg",
+   "w": 1400,
+   "h": 1050
+  },
+  "image30.jpg": {
+   "id": "c7ca46e98a5b",
+   "src": "img/image30-c7ca46e9.jpg",
+   "w": 1400,
+   "h": 1050
+  },
+  "image52.png": {
+   "id": "8c38dd874f69",
+   "src": "img/image52-8c38dd87.jpg",
+   "w": 1400,
+   "h": 1051
+  },
+  "image77.png": {
+   "id": "e22def1fb93c",
+   "src": "img/image77-e22def1f.jpg",
+   "w": 1400,
+   "h": 630
+  },
+  "image55.png": {
+   "id": "706f77fe3a23",
+   "src": "img/image55-706f77fe.jpg",
+   "w": 1400,
+   "h": 630
+  },
+  "image66.png": {
+   "id": "8c63fb36129a",
+   "src": "img/image66-8c63fb36.jpg",
+   "w": 1400,
+   "h": 1050
+  },
+  "image27.png": {
+   "id": "a1bf27b290f8",
+   "src": "img/image27-a1bf27b2.jpg",
+   "w": 1051,
+   "h": 1400
+  },
+  "image22.png": {
+   "id": "03d195a67ea2",
+   "src": "img/image22-03d195a6.jpg",
+   "w": 789,
+   "h": 1400
+  },
+  "image73.png": {
+   "id": "a70b1b73e0f5",
+   "src": "img/image73-a70b1b73.jpg",
+   "w": 1050,
+   "h": 1400
+  },
+  "image54.png": {
+   "id": "f2a08bb731cb",
+   "src": "img/image54-f2a08bb7.jpg",
+   "w": 1400,
+   "h": 1051
+  },
+  "image11.png": {
+   "id": "030ae6edc56f",
+   "src": "img/image11-030ae6ed.jpg",
+   "w": 1051,
+   "h": 1400
+  },
+  "image40.png": {
+   "id": "30db3e1342ee",
+   "src": "img/image40-30db3e13.jpg",
+   "w": 1050,
+   "h": 1400
+  },
+  "image68.jpg": {
+   "id": "b17ef4c10443",
+   "src": "img/image68-b17ef4c1.jpg",
+   "w": 1000,
+   "h": 667
+  },
+  "image35.jpg": {
+   "id": "efd68ad08b01",
+   "src": "img/image35-efd68ad0.jpg",
+   "w": 1000,
+   "h": 667
+  },
+  "image38.jpg": {
+   "id": "df4bedb55906",
+   "src": "img/image38-df4bedb5.jpg",
+   "w": 1000,
+   "h": 667
+  },
+  "image15.png": {
+   "id": "39c118ce1559",
+   "src": "img/image15-39c118ce.jpg",
+   "w": 1051,
+   "h": 1400
+  },
+  "image7.png": {
+   "id": "c52fbdd00872",
+   "src": "img/image7-c52fbdd0.jpg",
+   "w": 787,
+   "h": 1400
+  },
+  "image44.png": {
+   "id": "055325afc89e",
+   "src": "img/image44-055325af.jpg",
+   "w": 1051,
+   "h": 1400
+  },
+  "image31.png": {
+   "id": "1bebdde02229",
+   "src": "img/image31-1bebdde0.jpg",
+   "w": 1400,
+   "h": 1051
+  },
+  "image3.png": {
+   "id": "8400a26ec320",
+   "src": "img/image3-8400a26e.jpg",
+   "w": 1131,
+   "h": 758
+  },
+  "image49.png": {
+   "id": "56c6b5d8a26d",
+   "src": "img/image49-56c6b5d8.jpg",
+   "w": 1109,
+   "h": 732
+  },
+  "image18.png": {
+   "id": "ccc8477d2b20",
+   "src": "img/image18-ccc8477d.jpg",
+   "w": 1051,
+   "h": 1400
+  },
+  "image72.png": {
+   "id": "41bd9d1cd819",
+   "src": "img/image72-41bd9d1c.jpg",
+   "w": 940,
+   "h": 788
+  },
+  "image69.jpg": {
+   "id": "98e412cc4e1a",
+   "src": "img/image69-98e412cc.jpg",
+   "w": 210,
+   "h": 372
+  },
+  "image26.jpg": {
+   "id": "97999a17f897",
+   "src": "img/image26-97999a17.jpg",
+   "w": 330,
+   "h": 330
+  },
+  "image34.jpg": {
+   "id": "de3609d6b2df",
+   "src": "img/image34-de3609d6.jpg",
+   "w": 330,
+   "h": 330
+  },
+  "image8.png": {
+   "id": "de17061680aa",
+   "src": "img/image8-de170616.jpg",
+   "w": 1400,
+   "h": 1400
+  },
+  "image42.png": {
+   "id": "1b13fa91f2ff",
+   "src": "img/image42-1b13fa91.jpg",
+   "w": 1400,
+   "h": 1400
+  },
+  "image62.png": {
+   "id": "a68c480d9c36",
+   "src": "img/image62-a68c480d.jpg",
+   "w": 1120,
+   "h": 1400
+  },
+  "image79.png": {
+   "id": "933db9234df0",
+   "src": "img/image79-933db923.jpg",
+   "w": 923,
+   "h": 1274
+  }
+ },
+ "karty": {
+  "FOTO": {
+   "image2.png": {
+    "id": "de17061680aa",
+    "src": "img/image2-de170616.jpg",
+    "w": 1400,
+    "h": 1400
+   },
+   "image3.png": {
+    "id": "1b13fa91f2ff",
+    "src": "img/image3-1b13fa91.jpg",
+    "w": 1400,
+    "h": 1400
+   },
+   "image1.png": {
+    "id": "a68c480d9c36",
+    "src": "img/image1-a68c480d.jpg",
+    "w": 1120,
+    "h": 1400
+   },
+   "image4.png": {
+    "id": "933db9234df0",
+    "src": "img/image4-933db923.jpg",
+    "w": 923,
+    "h": 1274
+   }
+  }
+ }
+}

@@ -1020,18 +1020,17 @@ button.chip{font:inherit;font-size:14px;cursor:pointer}
     const key = draft.doc, ov = edits.sections[key] || {};
     const thumbs = draft.photos.map(id => findImg(id)).filter(Boolean);
     openSheet(`<h4 class="edit-h">Edytuj wpis</h4>
-      <p class="edit-where"><small>Ten wpis pochodzi z Google Docs. Zmiany tutaj zmieniają tylko stronę – dokument zostaje bez zmian.
-        ${ov.text != null ? "<br><b>Uwaga:</b> tekst jest poprawiony na stronie, więc późniejsze zmiany tekstu w dokumencie nie będą tu widoczne, dopóki nie klikniesz „Przywróć wersję z dokumentu”." : ""}</small></p>
+      <p class="edit-where"><small>Ten wpis pochodzi z dawnej kroniki (Google Docs). Poprawki zapisują się na stronie, a oryginał zostaje w zapasie – „Przywróć wersję oryginalną” go przywraca.</small></p>
       <div class="form">
         <label>Data <small>(np. 12.11)</small><input id="pDate" class="search" value="${esc(draft.date)}"></label>
         <label>Tytuł<input id="pTitle" class="search" value="${esc(draft.title)}"></label>
-        <label>Tekst <small>(pusta linijka = nowy akapit; pogrubienia z dokumentu znikną, jeśli zmienisz tekst)</small><textarea id="pText" class="search" rows="10">${esc(draft.text)}</textarea></label>
+        <label>Tekst <small>(pusta linijka = nowy akapit; pogrubienia z oryginału znikną, jeśli zmienisz tekst)</small><textarea id="pText" class="search" rows="10">${esc(draft.text)}</textarea></label>
         <div class="label">Zdjęcia (${thumbs.length})</div>
         ${thumbs.length ? `<div class="gallery">${thumbs.map(im => `<button data-pick="${im.id}" title="Usuń z wpisu">${thumb(im)}<span class="x">✕</span></button>`).join("")}</div>` : ""}
         <div class="edit-actions"><button data-act="pick">+ Wybierz zdjęcia z kroniki</button></div>
         <div class="edit-actions">
           ${ov.hidden ? `<button data-act="show">Pokaż wpis z powrotem</button>` : `<button data-act="hide" class="danger">Ukryj wpis</button>`}
-          ${Object.keys(ov).length ? `<button data-act="reset">Przywróć wersję z dokumentu</button>` : ""}
+          ${Object.keys(ov).length ? `<button data-act="reset">Przywróć wersję oryginalną</button>` : ""}
         </div>
       </div>
       <div class="edit-actions sticky"><button data-act="save" class="primary">Zapisz</button></div>`, e => {
@@ -1047,8 +1046,8 @@ button.chip{font:inherit;font-size:14px;cursor:pointer}
       if (act.dataset.act === "hide") return commit(d => { d.sections[key] = {...(d.sections[key] || {}), hidden: true}; }, `Ukryto wpis: ${title}`);
       if (act.dataset.act === "show") return commit(d => { if (d.sections[key]) delete d.sections[key].hidden; tidy(d); }, `Wpis znów widoczny: ${title}`);
       if (act.dataset.act === "reset") {
-        if (!confirm("Przywrócić tytuł, datę i tekst z Google Docs? (zdjęcia zostają jak są)")) return;
-        return commit(d => { delete d.sections[key]; }, `Przywrócono z dokumentu: ${title}`);
+        if (!confirm("Przywrócić oryginalny tytuł, datę i tekst? (zdjęcia zostają jak są)")) return;
+        return commit(d => { delete d.sections[key]; }, `Przywrócono oryginał: ${title}`);
       }
       if (!draft.title) return toast("Wpisz tytuł");
       // zapisujemy tylko to, co różni się od dokumentu – reszta dalej idzie z Google Docs

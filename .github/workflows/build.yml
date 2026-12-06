@@ -1,9 +1,7 @@
 name: Aktualizuj kronikę
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"   # co pół godziny pobiera Google Doca
-  workflow_dispatch:          # przycisk "Run workflow" = aktualizacja od razu
+  workflow_dispatch:          # przycisk "Run workflow" = przebudowa od razu
   push:
     branches: [main]
 
@@ -11,7 +9,6 @@ permissions:
   contents: read
   pages: write
   id-token: write
-  actions: write
 
 concurrency:
   group: pages
@@ -36,5 +33,3 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v4
-      # GitHub wyłącza harmonogram po 60 dniach bez zmian w repo – to go podtrzymuje
-      - uses: liskin/gh-workflow-keepalive@v1
