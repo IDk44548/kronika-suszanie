@@ -148,6 +148,22 @@ details.grp[open] summary::after{transform:rotate(-135deg)}
 .gallery .plus{position:absolute;inset:0;display:grid;place-items:center;background:rgba(31,42,35,.55);color:#fff;font:700 26px Fraunces,serif}
 
 .updated{text-align:center;color:var(--muted);font-size:13.5px;margin:34px 0 0}
+.map-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 2px 10px}
+.map-head h2{margin:0;font:700 26px Fraunces,serif;color:var(--green)}
+.map-legend{display:flex;gap:14px;font-size:13.5px;color:var(--muted)}
+.map-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.map-box{height:min(68vh,560px);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:var(--line);position:relative;z-index:0}
+.map-pop{font:14px/1.4 system-ui,sans-serif;max-height:260px;overflow:auto;min-width:200px}
+.map-pop b{display:block;font:700 16px Fraunces,serif;color:var(--green);margin-bottom:4px}
+.map-pop ul{margin:0;padding:0;list-style:none}
+.map-pop li{padding:5px 0;border-top:1px solid #eee}
+.map-pop a{color:#244f2f;font-weight:600;text-decoration:none}
+.map-pop small{color:#777;font-weight:400}
+.map-pop .trip{display:inline-block;font-size:11px;font-weight:700;color:#a35a12;background:#fbe9d4;border-radius:6px;padding:0 5px;margin-left:4px}
+.map-list{display:grid;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.map-list button{width:100%;display:flex;justify-content:space-between;gap:10px;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;color:inherit;cursor:pointer}
+.map-list button span{color:var(--muted);font-size:13.5px;white-space:nowrap}
+.map-list i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
 .updated a{color:var(--muted)}
 .next-year{display:block;margin:26px auto 0;padding:13px 22px;border-radius:999px;background:var(--green);color:#fff;font-weight:600}
 
@@ -446,7 +462,8 @@ button.chip{font:inherit;font-size:14px;cursor:pointer}
     const nImg = years.reduce((a, y) => a + y.sections.reduce((b, s) => b + s.blocks.filter(x => x[0] === "gallery").reduce((c, g) => c + g[1].length, 0), 0), 0);
     $("#stats").innerHTML = `<span class="stat"><b>${years.length}</b> ${years.length === 1 ? "rok" : "lata"}</span><span class="stat"><b>${nSec}</b> wpisów</span><span class="stat"><b>${nImg}</b> zdjęć</span>`;
     $("#years").innerHTML = years.map(y => `<button class="year-btn" role="tab" data-y="${y.year}"${current && current.year === y.year ? ` aria-current="true"` : ""}>${y.year || "Kronika"}</button>`).join("")
-      + `<button class="year-btn" role="tab" data-y="frekwencja"${!current && location.hash === "#frekwencja" ? ` aria-current="true"` : ""}>Frekwencja</button>`;
+      + `<button class="year-btn" role="tab" data-y="frekwencja"${!current && location.hash === "#frekwencja" ? ` aria-current="true"` : ""}>Frekwencja</button>`
+      + `<button class="year-btn" role="tab" data-y="mapa"${!current && location.hash === "#mapa" ? ` aria-current="true"` : ""}>Mapa</button>`;
   }
   $("#years").addEventListener("click", e => { const b = e.target.closest(".year-btn"); if (b) go(b.dataset.y, true); });
 
@@ -570,8 +587,111 @@ button.chip{font:inherit;font-size:14px;cursor:pointer}
     if (scrollTop) window.scrollTo({top: main.offsetTop - 60, behavior: "smooth"});
   }
 
+  // mapa: miejsca występów i wyjazdów rozpoznane z tytułów wpisów
+  const PLACES = {
+    "Sucha Górna": [49.7978, 18.4816], "Sucha Średnia": [49.8005, 18.4542], "Czeski Cieszyn": [49.7464, 18.6261],
+    "Łomna Dolna": [49.5482, 18.7059], "Hawierzów": [49.7801, 18.4368], "Karwina": [49.8543, 18.5417],
+    "Karwina-Raj": [49.851, 18.5628], "Bystrzyca": [49.6363, 18.7205], "Orłowa-Poręba": [49.8495, 18.4141],
+    "Guty": [49.6435, 18.5986], "Milików": [49.5857, 18.7194], "Trzyniec": [49.6779, 18.6712],
+    "Błędowice": [49.7621, 18.4654], "Bogumin": [49.9042, 18.3574], "Lutynia": [49.8988, 18.4282],
+    "Olbrachcice": [49.7864, 18.5246], "Stonawa": [49.817, 18.5251], "Rożnów": [49.4588, 18.143],
+    "Kalwaria Pacławska": [49.6245, 22.7047], "Jabłonków": [49.5767, 18.7646], "Wierzniowice": [49.929, 18.4141],
+    "Brno": [49.1922, 16.6113], "Ostrawa": [49.8354, 18.293], "Sibica": [49.7306, 18.6152], "Ropica": [49.7054, 18.6134],
+    "Rzeszów": [50.0133, 22.0162], "Gorzyce": [49.9587, 18.3962], "Valtice": [48.7413, 16.7558], "Hlavatce": [49.2957, 14.6212],
+  };
+  // [wzór w tytule wpisu, miejsce] – nowe wpisy z tymi nazwami trafią na mapę same
+  const PLACE_RULES = [
+    [/such(a|ej|ą|y) górn/i, "Sucha Górna"], [/such(a|ej|ą|y) średni/i, "Sucha Średnia"], [/czesk(i|im|iego) cieszyn/i, "Czeski Cieszyn"],
+    [/łomn/i, "Łomna Dolna"], [/hawierz/i, "Hawierzów"], [/karwin\w* raj/i, "Karwina-Raj"], [/karwin(?!\w* raj)/i, "Karwina"],
+    [/bystrzyc/i, "Bystrzyca"], [/orłow/i, "Orłowa-Poręba"], [/\bgut(y|ach|ów)\b/i, "Guty"], [/milik/i, "Milików"],
+    [/trzyń|trzyniec/i, "Trzyniec"], [/błędowic/i, "Błędowice"], [/bogumin/i, "Bogumin"], [/lutyn/i, "Lutynia"],
+    [/olbrachc/i, "Olbrachcice"], [/stonaw/i, "Stonawa"], [/rożnow/i, "Rożnów"], [/karpackie zwierciad|kalwari/i, "Kalwaria Pacławska"],
+    [/gorolsk|jabłonk/i, "Jabłonków"], [/wierzniow/i, "Wierzniowice"], [/\bbrn(o|ie)\b/i, "Brno"], [/ostraw/i, "Ostrawa"],
+    [/sibic/i, "Sibica"], [/ropic/i, "Ropica"], [/rzesz[oó]w/i, "Rzeszów"], [/gobo|gorzyc/i, "Gorzyce"],
+    [/valtic/i, "Valtice"], [/hlavat/i, "Hlavatce"],
+  ];
+  // wpisy, w których miejsce jest tylko w tekście (albo inne niż w tytule)
+  const PLACE_EXTRA = {
+    "2024|Sezon balowy": ["Sibica", "Trzyniec", "Stonawa", "Ropica", "Czeski Cieszyn", "Sucha Górna", "Olbrachcice"],
+    "2024|Kolejne występy": ["Czeski Cieszyn"], "2024|Występy jesienne": ["Ostrawa"], "2024|Zgrupowanie zespołu": ["Guty"],
+    "2025|Wigilijka i występ": ["Sucha Górna"], "2026|Maj nad Olzą": ["Karwina"], "2026|Zgrupowanie": ["Guty"],
+    "2026|Bal PZKO w Sibicy": ["Ropica"],
+  };
+  const NOT_PLACE = /próba|bowling|warsztat|bluzy|tłusty|śmiergust|dzień tańca|odliczanie|marzec|zakończenie|klub młodych|przybysze|rajd|sierpień|sezon balowy 20|maraton/i;
+  const TRIP = /zgrupowan|wyjazd/i;
+  const C_SHOW = "#2f6b3d", C_TRIP = "#d97a1e";
+
+  function mapEntries() {
+    const by = {};
+    for (const y of years) for (const s of y.sections) {
+      if (s.hiddenEntry) continue;
+      let places = PLACE_EXTRA[s.key];
+      if (!places) {
+        if (NOT_PLACE.test(s.title)) continue;
+        places = [...new Set(PLACE_RULES.filter(([re]) => re.test(s.title)).map(([, p]) => p))];
+      }
+      for (const p of places) if (PLACES[p]) (by[p] = by[p] || []).push({y: y.year, s, trip: TRIP.test(s.title)});
+    }
+    return by;
+  }
+
+  let leaflet = null;
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve();
+    if (leaflet) return leaflet;
+    const css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+    document.head.appendChild(css);
+    return leaflet = new Promise((ok, no) => {
+      const s = document.createElement("script");
+      s.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"; s.onload = ok; s.onerror = no;
+      document.head.appendChild(s);
+    });
+  }
+
+  function showMap(scrollTop) {
+    current = null;
+    document.querySelectorAll(".year-btn").forEach(b => {
+      const on = b.dataset.y === "mapa"; b.setAttribute("aria-current", on);
+      if (on) b.scrollIntoView({inline: "center", block: "nearest"});
+    });
+    history.replaceState(null, "", "#mapa");
+    const main = $("#main"), by = mapEntries();
+    const names = Object.keys(by).sort((a, b) => by[b].length - by[a].length || a.localeCompare(b, "pl"));
+    const color = p => by[p].some(e => !e.trip) ? C_SHOW : C_TRIP;
+    const nShow = names.filter(p => color(p) === C_SHOW).length;
+    main.innerHTML = `<div class="map-head"><h2>Gdzie tańczyliśmy</h2><div class="map-legend"><span><i style="background:${C_SHOW}"></i>występy</span><span><i style="background:${C_TRIP}"></i>wyjazdy i zgrupowania</span></div></div>
+      <div class="map-box" id="mapBox"><p class="updated" style="margin:0;padding-top:30%">Ładowanie mapy…</p></div>
+      <ul class="map-list">${names.map(p => `<li><button data-place="${esc(p)}"><span style="color:inherit"><i style="background:${color(p)}"></i>${esc(p)}</span><span>${by[p].length} ${by[p].length === 1 ? "wpis" : by[p].length < 5 ? "wpisy" : "wpisów"}</span></button></li>`).join("")}</ul>
+      <p class="updated">${names.length} miejsc, w tym ${nShow} z występami · kliknij pinezkę, żeby zobaczyć wpisy</p>`;
+    if (scrollTop) window.scrollTo({top: main.offsetTop - 60, behavior: "smooth"});
+    loadLeaflet().then(() => {
+      if (location.hash !== "#mapa" || !document.getElementById("mapBox")) return;
+      const box = $("#mapBox"); box.innerHTML = "";
+      const map = L.map(box, {scrollWheelZoom: false, tap: true});
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
+      const markers = {};
+      for (const p of names) {
+        const list = by[p].slice().sort((a, b) => b.y.localeCompare(a.y));
+        const html = `<div class="map-pop"><b>${esc(p)}</b><ul>${list.map(e => `<li><a href="#${esc(e.s.id)}">${esc(e.s.title)}</a>${e.trip ? `<span class="trip">wyjazd</span>` : ""}<br><small>${e.s.date ? esc(e.s.date) + " · " : ""}${e.y}</small></li>`).join("")}</ul></div>`;
+        markers[p] = L.circleMarker(PLACES[p], {radius: 7 + Math.min(8, list.length * 1.5), color: "#fff", weight: 2, fillColor: color(p), fillOpacity: .9})
+          .addTo(map).bindPopup(html, {maxWidth: 280}).bindTooltip(p);
+      }
+      // najpierw Zaolzie (tam jest większość), dalsze wyjazdy po oddaleniu
+      const near = names.filter(p => Math.abs(PLACES[p][1] - 18.5) < .6 && Math.abs(PLACES[p][0] - 49.75) < .4);
+      map.fitBounds(L.latLngBounds((near.length ? near : names).map(p => PLACES[p])), {padding: [24, 24]});
+      main.querySelector(".map-list").onclick = e => {
+        const b = e.target.closest("[data-place]"); if (!b) return;
+        const p = b.dataset.place;
+        box.scrollIntoView({behavior: "smooth", block: "center"});
+        map.setView(PLACES[p], Math.max(map.getZoom(), 11)); markers[p].openPopup();
+      };
+    }).catch(() => { const box = document.getElementById("mapBox"); if (box) box.innerHTML = `<p class="updated" style="margin:0;padding-top:30%">Nie udało się wczytać mapy.</p>`; });
+  }
+
   function go(year, scrollTop, sectionId) {
     if (year === "frekwencja") return showFreq(scrollTop);
+    if (year === "mapa") return showMap(scrollTop);
     const y = years.find(x => x.year === year) || years[years.length - 1];
     if (current !== y) { current = y; renderYear(y); }
     document.querySelectorAll(".year-btn").forEach(b => {
@@ -1175,7 +1295,7 @@ button.chip{font:inherit;font-size:14px;cursor:pointer}
   // start: rok z adresu albo najnowszy
   function fromHash() {
     const hash = decodeURIComponent(location.hash.slice(1));
-    if (hash === "frekwencja") return go("frekwencja", false);
+    if (hash === "frekwencja" || hash === "mapa") return go(hash, false);
     const hy = hash.split("-")[0];
     go(years.some(y => y.year === hy) ? hy : years[years.length - 1].year, false, hash.includes("-") ? hash : null);
   }
